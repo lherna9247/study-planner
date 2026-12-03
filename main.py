@@ -48,18 +48,6 @@ def index(state: State) -> Page:
     ])
 
 
-# SAVE NAME ROUTE
-@route
-def save_name(state: State, student_name: str) -> Page:
-    """Save the student's name and return to the home page."""
-    state.student_name = student_name.strip()
-    if state.student_name == "":
-        state.message = "Your name was cleared."
-    else:
-        state.message = "Your name was saved."
-    return index(state)
-
-
 # VIEW ASSIGNMENTS PAGE
 @route
 def assignments(state: State) -> Page:
